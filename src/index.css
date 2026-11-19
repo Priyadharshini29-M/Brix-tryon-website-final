@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+  --color-brix-ink: #2b2440;
+  --color-brix-pink: #c93b83;
+  --color-brix-yellow: #f5b301;
+  --color-brix-blue: #c2d6f6;
+  --color-brix-sky: #6fb3f7;
+  --color-brix-muted: #5c5675;
+}
+
+@utility section-space {
+  padding-block: 2rem;
+  @media (min-width: 1024px) {
+    padding-block: 3rem;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--color-brix-ink);
+  background: #ffffff;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.animate-wave {
+  animation: wave 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-wave {
+    animation: none;
+  }
+}
+
+.animate-marquee-reverse {
+  animation: marquee 50s linear infinite reverse;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, -28px, 0) scale(1.12);
+  }
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@utility animate-gradient {
+  background-size: 300% 300%;
+  animation: gradient-shift 14s ease infinite;
+}
+@utility animate-float {
+  animation: float-slow 12s ease-in-out infinite;
+}
+@utility text-gradient-brand {
+  background-image: linear-gradient(90deg, #c93b83, #3f94ec, #c93b83);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: gradient-shift 9s linear infinite;
+}
+@utility bg-brand-soft {
+  background-image: linear-gradient(
+    180deg,
+    rgb(201 59 131 / 0.1),
+    rgb(63 148 236 / 0.07) 50%,
+    rgb(201 59 131 / 0.1)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient,
+  .animate-float,
+  .text-gradient-brand {
+    animation: none;
+  }
+}
