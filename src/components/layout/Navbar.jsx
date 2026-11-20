@@ -6,7 +6,7 @@ import Button from "../ui/Button";
 import { openAccess } from "../../lib/access";
 
 const links = [
-  { label: "Challenges", href: "#challenges" },
+  { label: "Challenges", href: "#problem" },
   { label: "Merchant solutions", href: "#/merchant-controls" },
   { label: "Integrations", href: "#/integrations" },
   { label: "Pricing", href: "#pricing" },

@@ -650,6 +650,7 @@ function RemindersSection() {
             initial="hidden"
             whileInView="show"
             viewport={view}
+            className="order-2 lg:order-1"
           >
             <ol className="relative mt-8 space-y-5">
               <motion.span
@@ -703,6 +704,7 @@ function RemindersSection() {
             initial="hidden"
             whileInView="show"
             viewport={view}
+            className="order-first lg:order-last"
           >
             <div className="relative">
               <div

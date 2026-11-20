@@ -231,7 +231,7 @@ export default function ExamplesPage() {
               initial="hidden"
               whileInView="show"
               viewport={inView}
-              className="mt-4 flex flex-wrap justify-center gap-2"
+              className="-mx-4 mt-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
               role="tablist"
             >
               {CATEGORIES.map((c) => (
@@ -246,7 +246,7 @@ export default function ExamplesPage() {
                     setShowAll(false);
                   }}
                   whileTap={{ scale: 0.95 }}
-                  className={`relative rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                  className={`relative shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition ${
                     c === cat
                       ? "border-transparent text-white"
                       : "border-[#2B2440]/15 bg-white/80 text-[#2B2440] hover:border-[#C93B83]/50"
