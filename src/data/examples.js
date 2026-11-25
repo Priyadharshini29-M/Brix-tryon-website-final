@@ -12,6 +12,27 @@ const MEN = `${BASE}/mens-shopper.png`;
 
 const raw = [
   [
+    "Crop Top & Jeans",
+    "Casual",
+    "M",
+    "crop-top",
+    "brix-try-on-crop-top",
+    WOMEN,
+  ],
+
+  [
+    "Party Wear",
+    "Evening and bridal",
+    "M",
+    "partywear",
+    "brix-try-on-partywear",
+    WOMEN,
+  ],
+  ["Jumpsuit", "Casual", "M", "jumpsuit", "brix-try-on-jumpsuit", WOMEN],
+  ["Pleated Skirt", "Casual", "S", "skirt", "brix-try-on-skirt", WOMEN],
+
+  ["Sharara", "Ethnic wear", "L", "sharara", "brix-try-on-sharara", WOMEN],
+  [
     "Bridal Gown",
     "Evening and bridal",
     "M",
@@ -19,7 +40,7 @@ const raw = [
     "brix-try-on-bridal-gown",
     WOMEN,
   ],
-  ["Sharara", "Ethnic wear", "L", "sharara", "brix-try-on-sharara", WOMEN],
+  ["Kurta Set", "Ethnic wear", "S", "kurta-set", "brix-tryon-kurta-set", WOMEN],
   [
     "Casual Wear",
     "Casual",
@@ -36,7 +57,6 @@ const raw = [
     "brix-try-on-sports-wear",
     WOMEN,
   ],
-  ["Kurta Set", "Ethnic wear", "S", "kurta-set", "brix-tryon-kurta-set", WOMEN],
 
   ["Suit", "Tailoring", "M", "suit", "brix-tryon-suit", MEN],
   ["Sherwani", "Ethnic wear", "L", "sherwani", "brix-tryon-sherwani", MEN],
@@ -57,6 +77,9 @@ const raw = [
     "brix-tryon-sportswear",
     MEN,
   ],
+  ["Cargo Pants", "Casual", "L", "cargo-pants", "brix-try-on-cargo-pants", MEN],
+  ["Hoodie", "Casual", "L", "hoodie", "brix-try-on-hoodie", MEN],
+  ["Baggy Jeans", "Casual", "L", "baggy-jeans", "brix-try-on-baggy-jeans", MEN],
 ];
 
 export const examples = raw.map(

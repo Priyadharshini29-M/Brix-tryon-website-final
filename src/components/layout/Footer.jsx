@@ -9,7 +9,7 @@ const columns = [
     title: "Explore",
     links: [
       ["Fit & size chart", "#fit"],
-      ["Pricing", "#pricing"],
+      ["Pricing", "#/pricing"],
       ["Examples", "#/examples"],
       ["Merchant controls", "#/merchant-controls"],
     ],

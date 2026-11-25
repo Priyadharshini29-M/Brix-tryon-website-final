@@ -9,8 +9,8 @@ const links = [
   { label: "Challenges", href: "#problem" },
   { label: "Merchant solutions", href: "#/merchant-controls" },
   { label: "Integrations", href: "#/integrations" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Examples", href: "#/examples" },
+  { label: "Pricing", href: "#/pricing" },
+  { label: "Our AI Modals", href: "#/examples" },
 ];
 
 const legalLinks = [

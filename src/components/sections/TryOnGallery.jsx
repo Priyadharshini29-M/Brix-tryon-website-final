@@ -12,13 +12,13 @@ export default function TryOnGallery() {
       className="section-space overflow-hidden bg-gradient-to-b from-[#C93B83]/10 via-[#C93B83]/[.05] to-white"
     >
       <Container>
-        <SectionHeading
-          eyebrow="Every garment"
-          title="Gowns to jeans, sherwanis to sportswear,"
-          highlight="see each one on the shopper."
-          description="Brix Try-On checks the hemline, the drape and the fit on the shopper's own photo, so the preview shows how the garment really sits."
-        />
-      </Container>
+  <SectionHeading
+    eyebrow="Every garment"
+    title="Trained on every kind of garment,"
+    highlight="so every look fits right."
+    description="Brix Try-On’s AI is trained on a wide range of garments, so it understands the hemline, the drape and the fit. The preview on the shopper’s own photo shows how the garment really sits."
+  />
+</Container>
 
       <div className="mt-14 overflow-hidden">
         <div className="flex w-max animate-marquee gap-4 pr-4 hover:[animation-play-state:paused]">

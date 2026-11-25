@@ -1,6 +1,4 @@
-import { Star } from "lucide-react";
 import Container from "../ui/Container";
-import { SHOPIFY_URL } from "../../lib/links";
 
 const logos = [
   { name: "Elther", src: "/assets/img/brands/elther.webp", height: 60 },
@@ -26,20 +24,9 @@ export default function BrandShowcase() {
   return (
     <section className="border-y border-brix-ink/10 bg-white py-9">
       <Container>
-        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-brix-muted/70">
-            Fashion brands trying it on with Brix Try-On
-          </p>
-          <a
-            href={SHOPIFY_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brix-ink"
-          >
-            <Star size={14} className="fill-brix-yellow text-brix-yellow" />
-            5.0 on the Shopify App Store
-          </a>
-        </div>
+        <p className="text-center text-[10px] font-bold uppercase tracking-[.2em] text-brix-muted/70">
+          Fashion brands trying it on with Brix Try-On
+        </p>
       </Container>
 
       <div className="mt-7 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">

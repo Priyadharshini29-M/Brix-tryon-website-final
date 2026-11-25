@@ -8,16 +8,16 @@ const PricingCard = ({
   period = "",
   yearly,
   description,
-  note,
   features = [],
   popular = false,
   ctaLabel,
   ctaHref,
   onCta,
+  credits,
 }) => {
   return (
     <Card
-      className={`flex flex-col bg-gradient-to-b from-[#C93B83]/15 via-[#C93B83]/[.04] to-transparent ${
+      className={`flex flex-col overflow-hidden bg-gradient-to-b from-[#C93B83]/15 via-[#C93B83]/[.04] to-transparent ${
         popular
           ? "border-2 border-[#C93B83] shadow-[0_20px_60px_-35px_rgba(201,59,131,.5)]"
           : "border-[#C93B83]/20"
@@ -34,21 +34,42 @@ const PricingCard = ({
         )}
       </div>
 
-      <p className="mt-5 flex items-baseline gap-2 whitespace-nowrap">
-        <span
-          className={`font-bold text-[#2B2440] ${price.startsWith("$") ? "text-4xl" : "text-3xl"}`}
-        >
-          {price}
-        </span>
-        {period && <span className="text-sm text-[#5C5675]">{period}</span>}
-      </p>
+      {(label === "Growth" || label === "Pro") && (
+        <div className="mx-[-24px] mt-[-24px] bg-brix-pink px-6 py-7 text-center text-white">
+          <p className="flex items-baseline justify-center gap-2">
+            <span className="text-4xl font-bold">{price}</span>
+            {period && <span className="text-sm text-white/70">{period}</span>}
+          </p>
+
+          {description && (
+            <p className="mt-2 text-sm text-white/80">{description}</p>
+          )}
+        </div>
+      )}
+
+      {(label === "Free" || label === "Enterprise") && (
+        <div className="mt-5 text-center">
+          <p className="text-4xl font-bold text-[#2B2440]">{price}</p>
+          {period && <p className="text-sm text-[#5C5675]">{period}</p>}
+          {description && (
+            <p className="mt-2 text-sm leading-6 text-[#5C5675]">
+              {description}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="my-6 border-b border-[#2B2440]/10 pb-6 text-center">
+        <p className="flex items-baseline justify-center gap-2">
+          <span className="text-3xl font-bold text-[#2B2440]">{credits}</span>
+          <span className="text-lg font-semibold text-[#2B2440]">Credits</span>
+          <span className="text-sm text-[#5C5675]">/month</span>
+        </p>
+      </div>
       <div className="mt-2 min-h-[4.5rem]">
         {yearly && <p className="text-xs text-[#5C5675]">{yearly}</p>}
         {description && (
           <p className="text-sm leading-6 text-[#5C5675]">{description}</p>
-        )}
-        {note && (
-          <p className="mt-2 text-xs font-semibold text-[#C93B83]">{note}</p>
         )}
       </div>
 
@@ -56,7 +77,7 @@ const PricingCard = ({
         href={ctaHref}
         onClick={onCta}
         {...(ctaHref ? { target: "_blank", rel: "noreferrer" } : {})}
-        variant={popular ? "primary" : "outline"}
+        variant="primary"
         className="mt-6 w-full"
       >
         {ctaLabel}

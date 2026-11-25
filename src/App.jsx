@@ -20,12 +20,15 @@ import FitSection from "./components/sections/FitSection";
 import IntegrationsPage from "./pages/IntegrationsPage";
 import TermsOfService from "./components/sections/TermsOfService";
 import PrivacyPolicy from "./components/sections/PrivacyPolicy";
+import NumbersSection from "./components/sections/NumbersSection";
+import PricingPage from "./pages/PricingPage";
 const routes = {
   "#/examples": ExamplesPage,
   "#/merchant-controls": MerchantControlsPage,
   "#/integrations": IntegrationsPage,
   "#/terms-of-service": TermsOfService,
   "#/privacy-policy": PrivacyPolicy,
+  "#/pricing" : PricingPage
 };
 
 export default function App() {
@@ -62,6 +65,7 @@ export default function App() {
             <HeroSection />
             <BrandShowcase />
             <ProblemSection />
+            <NumbersSection />
             <FeaturesSection />
             <TryOnGallery />
             <ExperienceCenter />

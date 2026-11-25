@@ -5,9 +5,13 @@ const SectionHeading = ({
   badge,
   title,
   highlight,
+  suffix, // optional text after the highlighted part
   description,
   align = "center",
   light = false,
+  as: Tag = "h2", // use as="h1" for the hero
+  keepTogether = false, // keep title + highlight on one line
+  titleClassName = "text-3xl leading-tight sm:text-4xl lg:text-5xl",
 }) => {
   const pill = eyebrow || badge;
 
@@ -21,16 +25,19 @@ const SectionHeading = ({
         </div>
       )}
 
-      <h2
-        className={`text-3xl leading-tight sm:text-4xl lg:text-5xl ${light ? "text-white" : "text-brix-ink"}`}
+      <Tag
+        className={`${titleClassName} ${light ? "text-white" : "text-brix-ink"}`}
       >
-        {title}{" "}
-        {highlight && (
-          <span className="text-[#c93b83] font-bold italic font-['Playfair_Display']">
-            {highlight}
-          </span>
-        )}
-      </h2>
+        <span className={keepTogether ? "whitespace-nowrap" : undefined}>
+          {title}{" "}
+          {highlight && (
+            <span className="text-[#c93b83] font-bold italic font-['Playfair_Display']">
+              {highlight}
+            </span>
+          )}
+        </span>
+        {suffix && <> {suffix}</>}
+      </Tag>
 
       {description && (
         <p

@@ -450,7 +450,12 @@ function IntegrationsSection() {
 
 const sample = examples.find((e) => e.slug === "evening-gown") ?? examples[0];
 
-const steps = [
+const CHANNELS = [
+  ["whatsapp", "WhatsApp", MessageCircle],
+  ["email", "Email", Mail],
+];
+
+const getSteps = (channel) => [
   {
     icon: Camera,
     title: "Shopper tries a look",
@@ -464,7 +469,10 @@ const steps = [
   {
     icon: Send,
     title: "Reminder goes out",
-    text: "The try-on image is sent automatically on WhatsApp.",
+    text:
+      channel === "whatsapp"
+        ? "The try-on image is sent automatically on WhatsApp."
+        : "The try-on image is sent automatically by email.",
   },
 ];
 
@@ -628,6 +636,9 @@ function ReminderPreview({ channel }) {
 }
 
 function RemindersSection() {
+  const [channel, setChannel] = useState("whatsapp");
+  const steps = getSteps(channel);
+
   return (
     <section id="reminders" className="section-space">
       <Container>
@@ -639,9 +650,42 @@ function RemindersSection() {
         >
           <SectionHeading
             eyebrow="Automatic reminders"
-            title="WhatsApp,"
+            title="WhatsApp or email,"
             highlight="with a reminder after 30 minutes."
           />
+          <div className="mt-8 flex justify-center">
+            <div
+              className="inline-flex rounded-xl bg-white p-1 text-sm font-semibold shadow-sm"
+              role="tablist"
+              aria-label="Reminder channel"
+            >
+              {CHANNELS.map(([key, label, Icon]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={channel === key}
+                  onClick={() => setChannel(key)}
+                  className={`relative flex items-center gap-2 rounded-lg px-4 py-2 transition ${
+                    channel === key
+                      ? "text-white"
+                      : "text-brix-muted hover:text-brix-ink"
+                  }`}
+                >
+                  {channel === key && (
+                    <motion.span
+                      layoutId="channel-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#C93B83] to-[#bf5c8e] shadow-[0_10px_24px_-10px_rgba(201,59,131,0.7)]"
+                    />
+                  )}
+                  <span className="relative flex items-center gap-2">
+                    <Icon size={15} /> {label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-2">
@@ -719,7 +763,7 @@ function RemindersSection() {
                   ease: "easeInOut",
                 }}
               >
-                <ReminderPreview channel="whatsapp" />
+                <ReminderPreview key={channel} channel={channel} />
               </motion.div>
             </div>
             <p className="mt-4 text-center text-[11px] text-brix-muted">

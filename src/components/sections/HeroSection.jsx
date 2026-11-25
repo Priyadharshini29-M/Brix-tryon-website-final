@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Container from "../ui/Container";
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
+import SectionHeading from "../ui/SectionHeading";
 import BeforeAfterSlider from "../ui/BeforeAfterSlider";
-// import { LOGIN_URL } from "../../lib/links";
+import { REVIEWS_URL, SHOPIFY_URL } from "../../lib/links";
 import { openAccess } from "../../lib/access";
 import {
   garments,
@@ -13,8 +14,6 @@ import {
   shopperPhoto,
   shopperPhotoHis,
 } from "../../data/assets";
-
-const liveOn = [["Shopify", "#product"]];
 
 const AUTO_MS = 5500;
 const IDLE_MS = 6000;
@@ -34,6 +33,16 @@ const T_SHOPPER = 0.9;
 const T_EQUALS = 1.5;
 const T_FITTING = 1.4;
 const T_TRYON = 2.3;
+
+function ShopifyLogo() {
+  return (
+    <img
+      src="/assets/img/logo/shopify-logo.jpg"
+      alt="Shopify"
+      className="h-auto w-30"
+    />
+  );
+}
 
 function Img({ src, fallback, alt, className }) {
   const [failed, setFailed] = useState(false);
@@ -134,28 +143,39 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Badge tone="blue">Virtual try on and fit</Badge>
-            <h1 className="mt-7 max-w-xl text-balance text-[42px] font-semibold leading-[1.12] tracking-[-.055em] text-brix-ink sm:text-6xl">
-              Let shoppers see the <span className="text-brix-pink">fit</span>{" "}
-              before they buy.
-            </h1>
+            <a
+              href={REVIEWS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-brix-ink/10 bg-white px-4 py-2 text-xs font-semibold text-brix-ink shadow-sm transition hover:border-brix-pink"
+            >
+              <Star size={14} className="fill-brix-yellow text-brix-yellow" />
+              5.0 on the Shopify App Store
+            </a>
+            <div className="mt-4">
+              <Badge tone="blue">Why Brix Try-On?</Badge>
+            </div>
+            <div className="mt-7 max-w-xl">
+              <SectionHeading
+                as="h1"
+                align="left"
+                title="AI virtual"
+                highlight="try-on"
+                suffix="for Shopify fashion stores."
+                keepTogether
+                titleClassName="text-[32px] leading-[1.12] tracking-[-.04em] min-[380px]:text-[40px] sm:text-6xl"
+              />
+            </div>
+
             <p className="mt-6 max-w-lg text-sm leading-8 text-brix-muted sm:text-base">
-              Your real garment on the shopper&apos;s own photo, with the size
-              that fits.
+              Convert your traffic into smart leads. Shoppers upload one photo
+              and see your clothes on themselves, right on the product page,
+              with no account or install. Browsers turn into confident buyers:
+              fewer doubts at the cart, fewer returns, more orders.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                variant="outline"
-                size="lg"
-                // href={LOGIN_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Client Login
-              </Button>
-
               <Button size="lg" onClick={openAccess}>
-                Get Access <ArrowRight size={17} />
+                Install Now <ArrowRight size={17} />
               </Button>
             </div>
 
@@ -164,15 +184,13 @@ export default function HeroSection() {
                 Live on
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {liveOn.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    className="rounded-full border border-brix-ink/10 bg-white px-4 py-2 text-xs font-semibold text-brix-ink transition hover:border-brix-pink hover:text-brix-pink"
-                  >
-                    {label}
-                  </a>
-                ))}
+                <a
+                  href={SHOPIFY_URL}
+                  aria-label="Shopify"
+                  className="flex items-center px-4 py-2 text-xs font-semibold text-brix-ink transition hover:border-brix-pink hover:text-brix-pink"
+                >
+                  <ShopifyLogo />
+                </a>
               </div>
             </div>
           </motion.div>
