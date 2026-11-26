@@ -1,0 +1,8 @@
+<?php
+// Copy to config.local.php (it is git-ignored) and fill in.
+return [
+    // Apps Script: Deploy > New deployment > Web app (Execute as: Me, Access: Anyone)
+    'LEADS_SHEET_URL' => 'https://script.google.com/macros/s/XXXXXXXX/exec',
+    'LEADS_SHEET_KEY' => '',          // only if you set SECRET in the script
+    'LEAD_NOTIFY_EMAIL' => '',
+];
