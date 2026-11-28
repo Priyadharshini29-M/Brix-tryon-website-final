@@ -20,8 +20,8 @@ return [
         $g('sports', 'Sports wear', 'sports-wear.png', 'brix-try-on-sports-wear.png'),
     ],
     'media' => [
-        'videoLook' => '/assets/img/motion/v1.gif',
-        'videoSize' => '/assets/img/motion/v2.gif',
+        'videoLook' => '/assets/img/motion/v1.gif?v=20261128',
+        'videoSize' => '/assets/img/motion/v2.gif?v=20261128',
         'storeTryon' => "$EX/brix-tryon-kurta-set.png",
         'experienceCenter' => '/assets/img/uploads/try-on%20pic.png',
         'dashboard' => '/assets/img/product/brix-tryon-dashboard.png',

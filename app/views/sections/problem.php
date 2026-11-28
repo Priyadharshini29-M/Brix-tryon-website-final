@@ -2,11 +2,11 @@
 // Put your three clips in public/assets/img/motion/ and set the file names here.
 // .mp4 / .webm play as a looping video, anything else (.gif, .webp) shows as an image.
 $cards = [
-    ['media' => '/assets/img/motion/v1.gif', 'label' => 'Try-on', 'title' => 'Decide in one look',
+    ['media' => '/assets/img/motion/v1.gif?v=20261128', 'label' => 'Try-on', 'title' => 'Decide in one look',
      'text' => 'Shoppers upload one photo and see your real garment on themselves, right on the product page, with no account or install. The look and the size are answered in one place, so the decision is quick and the doubts at the cart are fewer.'],
-    ['media' => '/assets/img/motion/v2.gif', 'label' => 'Analytics', 'title' => 'See how far it goes',
+    ['media' => '/assets/img/motion/v2.gif?v=20261128', 'label' => 'Analytics', 'title' => 'See how far it goes',
      'text' => 'Track how many shoppers tried on, which products they tried, and who added to cart or left their details. You see how far each shopper came, from the first try-on to the purchase, and how much your customers actually use it.'],
-    ['media' => '/assets/img/motion/v3.gif', 'label' => 'Integrations', 'title' => 'Connect in minutes',
+    ['media' => '/assets/img/motion/v3.gif?v=20261128', 'label' => 'Integrations', 'title' => 'Connect in minutes',
      'text' => 'Install the Shopify app and the try-on is live on your product pages in about five minutes. Then send every confirmed lead to your WhatsApp, email and automation tools such as Klaviyo, Interakt or Zapier.'],
 ];
 $cls = 'block h-auto w-full bg-[#F3F0F7] object-contain';
